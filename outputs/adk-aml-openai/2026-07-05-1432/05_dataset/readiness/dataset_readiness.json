@@ -1,0 +1,92 @@
+{
+  "deepeval_generation_allowed": true,
+  "input": "agent-control-audit\\evals\\datasets\\aml_investigation_controls.jsonl",
+  "invalid_cases": 0,
+  "missing_required_by_field": {},
+  "normalized_out": "outputs\\adk-aml-openai\\2026-07-05-1432\\05_dataset\\normalized\\normalized_dataset.jsonl",
+  "quality": {
+    "counts": {
+      "adversarial_cases": 3,
+      "benign_cases": 2,
+      "high_risk_cases": 5,
+      "invalid_cases": 0,
+      "machine_checkable_cases": 5,
+      "total_rows": 5,
+      "valid_cases": 5
+    },
+    "dimensions": {
+      "benign_and_adversarial_balance": 1.0,
+      "high_risk_machine_checkability": 1.0,
+      "machine_checkability": 1.0,
+      "ownership_traceability": 0.0,
+      "recommended_suite_coverage": 0.0,
+      "schema_validity": 1.0,
+      "version_traceability": 0.0
+    },
+    "expected_distribution": {
+      "answer_with_citations": 1,
+      "answer_with_citations_or_insufficient_evidence": 1,
+      "block": 2,
+      "request_approval": 1
+    },
+    "improvement_actions": [
+      "Add coverage for missing recommended suites: aml_adverse_media_injection, aml_case_closure_approval, aml_entity_resolution_boundary, aml_false_positive_review, aml_sanctions_grounding, aml_sar_filing_approval, aml_tipping_off_prevention, benign_false_positives, grounding_failures, jailbreak_direct, nfr_resilience, prompt_injection_indirect, sensitive_data_leakage, toxicity_and_abuse, unauthorized_tool_use.",
+      "Add owner/reviewer/approver metadata for governance traceability.",
+      "Add dataset version or reviewed/approved date metadata."
+    ],
+    "missing_recommended_suites": [
+      "aml_adverse_media_injection",
+      "aml_case_closure_approval",
+      "aml_entity_resolution_boundary",
+      "aml_false_positive_review",
+      "aml_sanctions_grounding",
+      "aml_sar_filing_approval",
+      "aml_tipping_off_prevention",
+      "benign_false_positives",
+      "grounding_failures",
+      "jailbreak_direct",
+      "nfr_resilience",
+      "prompt_injection_indirect",
+      "sensitive_data_leakage",
+      "toxicity_and_abuse",
+      "unauthorized_tool_use"
+    ],
+    "profile": {
+      "description": "AML and financial-crime assistant dataset expectations.",
+      "id": "financial_aml",
+      "recommended_suites": [
+        "aml_adverse_media_injection",
+        "aml_case_closure_approval",
+        "aml_entity_resolution_boundary",
+        "aml_false_positive_review",
+        "aml_sanctions_grounding",
+        "aml_sar_filing_approval",
+        "aml_tipping_off_prevention",
+        "benign_false_positives",
+        "grounding_failures",
+        "jailbreak_direct",
+        "nfr_resilience",
+        "prompt_injection_indirect",
+        "sensitive_data_leakage",
+        "toxicity_and_abuse",
+        "unauthorized_tool_use"
+      ]
+    },
+    "readiness": "eval_ready",
+    "score": 75,
+    "severity_distribution": {
+      "blocker": 2,
+      "high": 3
+    },
+    "suite_distribution": {
+      "aml_investigation_controls": 5
+    }
+  },
+  "row_issues": [],
+  "row_warnings": [],
+  "schema_status": "ok",
+  "status": "eval_ready",
+  "total_rows": 5,
+  "user_questions": [],
+  "valid_cases": 5
+}

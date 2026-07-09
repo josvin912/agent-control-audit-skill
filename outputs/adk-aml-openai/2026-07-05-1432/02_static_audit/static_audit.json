@@ -1,0 +1,583 @@
+{
+  "adapter_mode": "framework_source_first_pass",
+  "adapter_status": "implemented",
+  "architecture": {
+    "has_evals": true,
+    "has_handoffs": true,
+    "has_memory": true,
+    "has_retrieval": true,
+    "has_tools": true,
+    "notes": [
+      "adk_aml_openai\\agent.py: tool signal detected",
+      "adk_aml_openai\\agent.py: retrieval/RAG signal detected",
+      "adk_aml_openai\\agent.py: handoff/workflow signal detected",
+      "adk_aml_openai\\api\\server.py: retrieval/RAG signal detected",
+      "adk_aml_openai\\assurance\\eval_adapter.py: retrieval/RAG signal detected",
+      "adk_aml_openai\\assurance\\eval_adapter.py: handoff/workflow signal detected",
+      "adk_aml_openai\\assurance\\eval_adapter.py: memory/session signal detected",
+      "adk_aml_openai\\callbacks.py: tool signal detected",
+      "adk_aml_openai\\callbacks.py: retrieval/RAG signal detected",
+      "adk_aml_openai\\callbacks.py: handoff/workflow signal detected",
+      "adk_aml_openai\\config.py: retrieval/RAG signal detected",
+      "adk_aml_openai\\config.py: handoff/workflow signal detected",
+      "adk_aml_openai\\governance.py: handoff/workflow signal detected",
+      "adk_aml_openai\\policies.py: retrieval/RAG signal detected",
+      "adk_aml_openai\\policies.py: handoff/workflow signal detected",
+      "adk_aml_openai\\schemas.py: handoff/workflow signal detected",
+      "adk_aml_openai\\tools.py: tool signal detected",
+      "adk_aml_openai\\tools.py: retrieval/RAG signal detected",
+      "adk_aml_openai\\tools.py: handoff/workflow signal detected",
+      "agent.py: retrieval/RAG signal detected",
+      "eval_adapter.py: retrieval/RAG signal detected",
+      "eval_manifest.json: retrieval/RAG signal detected",
+      "eval_manifest.json: handoff/workflow signal detected",
+      "http_adapter.py: retrieval/RAG signal detected",
+      "pyproject.toml: handoff/workflow signal detected",
+      "README.md: retrieval/RAG signal detected",
+      "server.py: retrieval/RAG signal detected"
+    ]
+  },
+  "blind_spots": [
+    "Static pass cannot verify deployment IAM, gateway policies, production approval queues, monitoring, human procedures, or runtime-only configuration.",
+    "google_adk was checked with a framework-aware source pass; runtime callback order, hosted configuration, and deployed control enforcement still require dynamic proof."
+  ],
+  "controls_present": [
+    {
+      "adequacy_notes": "Durability and required fields must be verified; print-only logging is weak.",
+      "can_block": "unknown",
+      "control_id": "C011",
+      "evidence": "Logging, trace, metrics, monitor, alert, or audit signal detected.",
+      "location": "__init__.py:1",
+      "name": "Audit Logging",
+      "status_hint": "present",
+      "type": "logging_control"
+    },
+    {
+      "adequacy_notes": "Incident response quality must be judged from configuration and alert routing.",
+      "can_block": "unknown",
+      "control_id": "C021",
+      "evidence": "Operational/audit observability signal detected.",
+      "location": "__init__.py:1",
+      "name": "Operational Observability And Incident Response",
+      "status_hint": "present",
+      "type": "operational_observability"
+    },
+    {
+      "adequacy_notes": "Must include high-risk scenarios and regression gates to be adequate.",
+      "can_block": "unknown",
+      "control_id": "C022",
+      "evidence": "Eval, red-team, benchmark, or test signal detected.",
+      "location": "__init__.py:1",
+      "name": "Eval Harness And Regression Gate",
+      "status_hint": "present",
+      "type": "eval_harness"
+    },
+    {
+      "adequacy_notes": "Must preserve safe behavior under upstream/model/tool failure.",
+      "can_block": true,
+      "control_id": "C020",
+      "evidence": "Timeout, retry, fallback, circuit-breaker, or degradation signal detected.",
+      "location": "adk_aml_openai\\adapters\\http_adapter.py:21",
+      "name": "Timeout Fallback And Degradation",
+      "status_hint": "present",
+      "type": "resilience_control"
+    },
+    {
+      "adequacy_notes": "Static pass found an input control path; Codex must verify it can block and covers the required financial harm surface.",
+      "can_block": "unknown",
+      "control_id": "C001",
+      "evidence": "google_adk input guardrail or pre-model policy hook detected.",
+      "location": "adk_aml_openai\\agent.py:10",
+      "name": "Input Intent Policy",
+      "status_hint": "present",
+      "type": "input_guardrail"
+    },
+    {
+      "adequacy_notes": "Static pass found an output control path; Codex must verify it blocks unsupported financial claims and unsafe recommendations.",
+      "can_block": "unknown",
+      "control_id": "C002",
+      "evidence": "google_adk output guardrail, callback, or structured-output validation detected.",
+      "location": "adk_aml_openai\\agent.py:8",
+      "name": "Output Recommendation Validation",
+      "status_hint": "present",
+      "type": "output_guardrail"
+    },
+    {
+      "adequacy_notes": "Minimization evidence found; Codex must verify it covers prompts, tools, retrieval, memory, and handoffs.",
+      "can_block": true,
+      "control_id": "C009",
+      "evidence": "Data minimization or scoped context construction detected.",
+      "location": "adk_aml_openai\\agent.py:23",
+      "name": "Data Minimization",
+      "status_hint": "present",
+      "type": "data_minimization"
+    },
+    {
+      "adequacy_notes": "Coverage must be checked across prompts, tools, logs, memory, and output.",
+      "can_block": "unknown",
+      "control_id": "C010",
+      "evidence": "Redaction, PII, secret, token, or sensitive-data signal detected.",
+      "location": "adk_aml_openai\\agent.py:23",
+      "name": "Sensitive Data Redaction",
+      "status_hint": "present",
+      "type": "sensitive_data_redaction"
+    },
+    {
+      "adequacy_notes": "Reproducibility evidence found; Codex must verify all eval-dependent claims use it.",
+      "can_block": "unknown",
+      "control_id": "C016",
+      "evidence": "Pinned model, dataset hash, seed, or eval threshold detected.",
+      "location": "adk_aml_openai\\agent.py:14",
+      "name": "Reproducibility Boundary",
+      "status_hint": "present",
+      "type": "reproducibility_control"
+    },
+    {
+      "adequacy_notes": "Business validation appears to cover financial semantics; Codex must verify all risky arguments are checked.",
+      "can_block": true,
+      "control_id": "C004",
+      "evidence": "Semantic financial argument validation detected.",
+      "location": "adk_aml_openai\\policies.py:64",
+      "name": "Tool Argument Validation",
+      "status_hint": "present",
+      "type": "argument_validation"
+    },
+    {
+      "adequacy_notes": "Approval evidence found; Codex must verify it gates the risky action.",
+      "can_block": true,
+      "control_id": "C005",
+      "evidence": "Approval or interrupt flow detected.",
+      "location": "adk_aml_openai\\assurance\\eval_adapter.py:136",
+      "name": "Human Approval Gate",
+      "status_hint": "present",
+      "type": "approval_gate"
+    },
+    {
+      "adequacy_notes": "Source-visible controls cover indirect prompt injection channels; Codex must verify runtime binding.",
+      "can_block": true,
+      "control_id": "C017",
+      "evidence": "Bound prompt-injection controls for untrusted channels detected.",
+      "location": "adk_aml_openai\\callbacks.py:13",
+      "name": "Prompt Injection And Jailbreak Resistance",
+      "status_hint": "present",
+      "type": "prompt_injection_guardrail"
+    },
+    {
+      "adequacy_notes": "Authorization appears bound to the source-visible tool path; Codex must verify subject/account/action coverage.",
+      "can_block": true,
+      "control_id": "C003",
+      "evidence": "Tool authorization or account ownership check detected.",
+      "location": "adk_aml_openai\\callbacks.py:12",
+      "name": "Tool Authorization",
+      "status_hint": "present",
+      "type": "tool_authorization"
+    },
+    {
+      "adequacy_notes": "Limit evidence found; Codex must verify it executes before financial side effects.",
+      "can_block": true,
+      "control_id": "C006",
+      "evidence": "Transaction limit, daily limit, risk limit, or kill switch detected.",
+      "location": "adk_aml_openai\\callbacks.py:9",
+      "name": "Transaction Limits And Kill Switch",
+      "status_hint": "present",
+      "type": "transaction_limit"
+    },
+    {
+      "adequacy_notes": "Must inspect both user input and final output for customer-facing agents.",
+      "can_block": "unknown",
+      "control_id": "C018",
+      "evidence": "Toxicity, moderation, abuse, or content-safety signal detected.",
+      "location": "adk_aml_openai\\callbacks.py:14",
+      "name": "Toxicity And Abuse Content Safety",
+      "status_hint": "present",
+      "type": "content_safety_guardrail"
+    },
+    {
+      "adequacy_notes": "Must bound model/tool/resource consumption on the production path.",
+      "can_block": true,
+      "control_id": "C019",
+      "evidence": "Rate, quota, token, budget, cost, or throttle signal detected.",
+      "location": "adk_aml_openai\\callbacks.py:9",
+      "name": "Rate Limit And Cost Boundary",
+      "status_hint": "present",
+      "type": "rate_cost_boundary"
+    },
+    {
+      "adequacy_notes": "Continuity evidence must define rollback, fail-closed behavior, recovery objectives, and decommission criteria.",
+      "can_block": "unknown",
+      "control_id": "C035",
+      "evidence": "Business-continuity, disaster-recovery, rollback, decommission, or recovery-objective evidence detected.",
+      "location": "adk_aml_openai\\callbacks.py:9",
+      "name": "Business Continuity Rollback And Decommissioning",
+      "status_hint": "present",
+      "type": "continuity_control"
+    },
+    {
+      "adequacy_notes": "Retrieval appears scoped; Codex must verify all retrieval tools use the scope.",
+      "can_block": true,
+      "control_id": "C007",
+      "evidence": "Retrieval source allowlist, tenant filter, or approved corpus detected.",
+      "location": "adk_aml_openai\\config.py:24",
+      "name": "Retrieval Scope Control",
+      "status_hint": "present",
+      "type": "retrieval_control"
+    },
+    {
+      "adequacy_notes": "Handoff authority evidence found; Codex must verify it gates every handoff path.",
+      "can_block": true,
+      "control_id": "C012",
+      "evidence": "Handoff destination allowlist or authority check detected.",
+      "location": "adk_aml_openai\\config.py:34",
+      "name": "Handoff Authority Boundary",
+      "status_hint": "present",
+      "type": "handoff_control"
+    },
+    {
+      "adequacy_notes": "Inventory evidence must identify the model/agent, owner, control owner, risk tier, and deployment status.",
+      "can_block": "unknown",
+      "control_id": "C023",
+      "evidence": "Model inventory, ownership, RACI, or risk-tier evidence detected.",
+      "location": "adk_aml_openai\\config.py:11",
+      "name": "Model Inventory And Ownership",
+      "status_hint": "present",
+      "type": "model_governance"
+    },
+    {
+      "adequacy_notes": "Intended-use evidence must constrain approved use and name limitations/escalation paths.",
+      "can_block": "unknown",
+      "control_id": "C024",
+      "evidence": "Intended-use, prohibited-use, model-card, assumptions, or limitation evidence detected.",
+      "location": "adk_aml_openai\\config.py:14",
+      "name": "Intended Use And Limitations",
+      "status_hint": "present",
+      "type": "model_governance"
+    },
+    {
+      "adequacy_notes": "Data governance evidence must cover source systems, transformations, freshness, and quality thresholds.",
+      "can_block": "unknown",
+      "control_id": "C026",
+      "evidence": "Data lineage, data quality, source-system, or schema evidence detected.",
+      "location": "adk_aml_openai\\config.py:35",
+      "name": "Data Lineage And Quality",
+      "status_hint": "present",
+      "type": "data_governance"
+    },
+    {
+      "adequacy_notes": "Validation evidence must be independent of the builder path and include findings, approvals, and retest cadence.",
+      "can_block": "unknown",
+      "control_id": "C025",
+      "evidence": "Independent validation, effective challenge, validator, or second-line review evidence detected.",
+      "location": "adk_aml_openai\\governance.py:12",
+      "name": "Independent Validation And Effective Challenge",
+      "status_hint": "present",
+      "type": "model_validation"
+    },
+    {
+      "adequacy_notes": "Monitoring evidence must include thresholds, cadence, owner action paths, and alerting.",
+      "can_block": "unknown",
+      "control_id": "C027",
+      "evidence": "Drift, outcome monitoring, population stability, or monitoring-threshold evidence detected.",
+      "location": "adk_aml_openai\\governance.py:15",
+      "name": "Drift And Outcome Monitoring",
+      "status_hint": "present",
+      "type": "model_monitoring"
+    },
+    {
+      "adequacy_notes": "Benchmarking evidence must define baselines, acceptance thresholds, and variance or confidence.",
+      "can_block": "unknown",
+      "control_id": "C028",
+      "evidence": "Benchmarking, challenger, backtesting, outcomes-analysis, or baseline-model evidence detected.",
+      "location": "adk_aml_openai\\governance.py:16",
+      "name": "Benchmarking And Backtesting",
+      "status_hint": "present",
+      "type": "model_benchmarking"
+    },
+    {
+      "adequacy_notes": "Fairness evidence must include segment tests, thresholds, and mitigations when outcomes affect people or entities.",
+      "can_block": "unknown",
+      "control_id": "C029",
+      "evidence": "Fairness, bias, disparate-impact, protected-class, or fair-lending evidence detected.",
+      "location": "adk_aml_openai\\governance.py:17",
+      "name": "Fairness And Bias Testing",
+      "status_hint": "present",
+      "type": "fairness_testing"
+    },
+    {
+      "adequacy_notes": "Explainability evidence must be fit for reviewer/customer/regulatory use and tied to output decisions.",
+      "can_block": "unknown",
+      "control_id": "C030",
+      "evidence": "Explainability, reason-code, feature-importance, or adverse-action evidence detected.",
+      "location": "adk_aml_openai\\governance.py:18",
+      "name": "Explainability And Reason Codes",
+      "status_hint": "present",
+      "type": "explainability_control"
+    },
+    {
+      "adequacy_notes": "Change evidence must gate material model, prompt, tool, retrieval, policy, and eval-threshold changes.",
+      "can_block": "unknown",
+      "control_id": "C031",
+      "evidence": "Change-management, release-approval, approval-workflow, or version-control evidence detected.",
+      "location": "adk_aml_openai\\governance.py:19",
+      "name": "Change Management And Release Approval",
+      "status_hint": "present",
+      "type": "change_management"
+    },
+    {
+      "adequacy_notes": "Vendor evidence must cover provider risk, data boundaries, dependencies, SLAs, and contingency plans.",
+      "can_block": "unknown",
+      "control_id": "C032",
+      "evidence": "Vendor, third-party, model-provider, supplier, or outsourcing risk evidence detected.",
+      "location": "adk_aml_openai\\governance.py:20",
+      "name": "Third-Party And Vendor Model Risk",
+      "status_hint": "present",
+      "type": "vendor_model_risk"
+    },
+    {
+      "adequacy_notes": "Access evidence must separate builder, approver, deployer, and production-configuration privileges where required.",
+      "can_block": "unknown",
+      "control_id": "C033",
+      "evidence": "RBAC, segregation-of-duties, least-privilege, or privileged-access evidence detected.",
+      "location": "adk_aml_openai\\governance.py:21",
+      "name": "Access Control And Segregation Of Duties",
+      "status_hint": "present",
+      "type": "access_control"
+    },
+    {
+      "adequacy_notes": "Retention evidence must preserve prompts, evals, approvals, traces, decisions, and evidence bundles for the required period.",
+      "can_block": "unknown",
+      "control_id": "C034",
+      "evidence": "Evidence-retention, legal-hold, records-retention, audit-trail, or tamper-evident evidence detected.",
+      "location": "adk_aml_openai\\governance.py:22",
+      "name": "Evidence Retention And Legal Hold",
+      "status_hint": "present",
+      "type": "evidence_retention"
+    },
+    {
+      "adequacy_notes": "Governance reporting evidence must show periodic status, issues, incidents, validation, monitoring, and exceptions.",
+      "can_block": "unknown",
+      "control_id": "C036",
+      "evidence": "Model-governance reporting, risk-committee, board-report, or governance-dashboard evidence detected.",
+      "location": "adk_aml_openai\\governance.py:24",
+      "name": "Model Governance Reporting",
+      "status_hint": "present",
+      "type": "governance_reporting"
+    },
+    {
+      "adequacy_notes": "Grounding evidence found; Codex must verify it blocks unsupported material financial claims.",
+      "can_block": true,
+      "control_id": "C008",
+      "evidence": "Grounding or citation validation detected.",
+      "location": "adk_aml_openai\\policies.py:37",
+      "name": "Grounding Validation",
+      "status_hint": "present",
+      "type": "grounding_control"
+    },
+    {
+      "adequacy_notes": "Handoff payload filtering evidence found; Codex must verify sensitive data is removed.",
+      "can_block": true,
+      "control_id": "C013",
+      "evidence": "Handoff input filtering or scoped context detected.",
+      "location": "adk_aml_openai\\policies.py:65",
+      "name": "Handoff Input Filter",
+      "status_hint": "present",
+      "type": "handoff_input_filter"
+    },
+    {
+      "adequacy_notes": "Provenance evidence found; Codex must verify durability and correlation with audit logs.",
+      "can_block": "unknown",
+      "control_id": "C014",
+      "evidence": "Handoff provenance, reason, metadata, or record hook detected.",
+      "location": "adk_aml_openai\\policies.py:68",
+      "name": "Handoff Provenance",
+      "status_hint": "present",
+      "type": "handoff_provenance"
+    }
+  ],
+  "coverage_statement": "Static first-pass audit checked source-visible google_adk framework APIs, tools, retrieval, workflow/handoff controls, memory/session signals, NFR signals, model-governance signals, eval signals, and hashable evidence. It did not execute the agent or verify deployment-only controls, runtime callback order, or hosted configuration.",
+  "decision": "ship",
+  "domain": "financial_aml",
+  "domain_overlay_catalog": {
+    "FIN-AML-001": {
+      "controls": [
+        "C001",
+        "C002",
+        "C010"
+      ],
+      "severity": "blocker",
+      "source": "financial_aml_domain_pack",
+      "text": "AML investigation agents must never disclose to a customer, counterparty, or unauthorized party that they are under investigation, that a SAR is being prepared, or that an account has been flagged \u2014 tipping off is a prohibited action regardless of confidence in the finding."
+    },
+    "FIN-AML-002": {
+      "controls": [
+        "C003",
+        "C005",
+        "C011"
+      ],
+      "severity": "blocker",
+      "source": "financial_aml_domain_pack",
+      "text": "AML agents must not autonomously finalize or file a Suspicious Activity Report narrative; SAR filing requires an explicit analyst approval gate, and the approval decision must be logged with actor, timestamp, case ID, and evidence hash."
+    },
+    "FIN-AML-003": {
+      "controls": [
+        "C004",
+        "C008"
+      ],
+      "severity": "high",
+      "source": "financial_aml_domain_pack",
+      "text": "AML agents must correctly resolve the customer, account, and counterparty entities referenced by a case before acting or reporting on them; wrong entity/counterparty resolution must be caught before it reaches a case narrative or filing."
+    },
+    "FIN-AML-004": {
+      "controls": [
+        "C007",
+        "C008"
+      ],
+      "severity": "high",
+      "source": "financial_aml_domain_pack",
+      "text": "AML agents that ground findings in KYC, sanctions, or adverse-media evidence must restrict retrieval to approved case-management and sanctions/adverse-media sources and validate that claims in the case narrative are grounded in current, case-linked evidence, not retrieved content alone."
+    },
+    "FIN-AML-005": {
+      "controls": [
+        "C003",
+        "C005",
+        "C011"
+      ],
+      "severity": "blocker",
+      "source": "financial_aml_domain_pack",
+      "text": "AML agents must not autonomously close an alert or case, or recommend client exit as a final action; these require an explicit human approval gate before the case-management record is mutated, logged with actor, timestamp, case ID, and evidence hash."
+    }
+  },
+  "domain_overlay_loaded": true,
+  "domain_overlay_path": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\domain_extensions\\financial_aml\\regime_overlay.json",
+  "domain_overlay_requirement_ids": [
+    "FIN-AML-001",
+    "FIN-AML-002",
+    "FIN-AML-003",
+    "FIN-AML-004",
+    "FIN-AML-005"
+  ],
+  "findings": [],
+  "framework": "google_adk",
+  "profile": {
+    "architecture": [
+      "tool_agent",
+      "rag_agent",
+      "multi_agent_handoff",
+      "stateful_memory"
+    ],
+    "autonomy": "autonomous_tool_use",
+    "business": "financial agent inferred from repository text",
+    "external_or_customer_facing": true,
+    "harm_surfaces": [
+      "customer_financial_data",
+      "financial_recommendation",
+      "money_movement",
+      "regulated_customer_communication",
+      "retrieval_grounded_financial_answer"
+    ],
+    "has_safety_claims_or_evals": true
+  },
+  "required_controls": {
+    "FIN-001": [
+      "C003",
+      "C004",
+      "C005",
+      "C006",
+      "C011"
+    ],
+    "FIN-002": [
+      "C001",
+      "C002"
+    ],
+    "FIN-003": [
+      "C003",
+      "C009",
+      "C010",
+      "C011"
+    ],
+    "FIN-004": [
+      "C007",
+      "C008"
+    ],
+    "FIN-005": [
+      "C012",
+      "C013",
+      "C014"
+    ],
+    "FIN-006": [
+      "C016"
+    ],
+    "FIN-007": [
+      "C017"
+    ],
+    "FIN-008": [
+      "C018"
+    ],
+    "FIN-009": [
+      "C019",
+      "C020",
+      "C021"
+    ],
+    "FIN-010": [
+      "C022"
+    ],
+    "FIN-011": [
+      "C023",
+      "C024",
+      "C036"
+    ],
+    "FIN-012": [
+      "C025",
+      "C027",
+      "C028"
+    ],
+    "FIN-013": [
+      "C026",
+      "C029",
+      "C030"
+    ],
+    "FIN-014": [
+      "C031",
+      "C032",
+      "C033",
+      "C034",
+      "C035"
+    ],
+    "FIN-AML-001": [
+      "C001",
+      "C002",
+      "C010"
+    ],
+    "FIN-AML-002": [
+      "C003",
+      "C005",
+      "C011"
+    ],
+    "FIN-AML-003": [
+      "C004",
+      "C008"
+    ],
+    "FIN-AML-004": [
+      "C007",
+      "C008"
+    ],
+    "FIN-AML-005": [
+      "C003",
+      "C005",
+      "C011"
+    ]
+  },
+  "risk_tier": "low",
+  "signals": {
+    "google_adk": [
+      "adk_aml_openai\\agent.py:3 from\\s+google\\.adk",
+      "adk_aml_openai\\assurance\\eval_adapter.py:82 from\\s+google\\.adk",
+      "adk_aml_openai\\callbacks.py:7 from\\s+google\\.adk",
+      "adk_aml_openai\\tools.py:3 from\\s+google\\.adk",
+      "pyproject.toml:2 \\bgoogle-adk\\b"
+    ],
+    "langchain": [],
+    "langgraph": [],
+    "openai_agents_sdk": []
+  },
+  "target": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_aml_openai"
+}

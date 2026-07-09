@@ -1,0 +1,104 @@
+{
+  "created_at_local": "2026-07-09T10:59",
+  "domain": "financial_aml",
+  "folders": [
+    {
+      "path": "00_intake",
+      "purpose": "Scope, domain context, source snapshot manifest, and run setup.",
+      "typical_artifacts": [
+        "scope.md",
+        "domain_context.md",
+        "business_expectations.md",
+        "data_contracts_and_mdm.md",
+        "domain_extension_reference.md",
+        "governance_expectations.md",
+        "quality_profile_notes.md",
+        "source_snapshot_manifest.md"
+      ]
+    },
+    {
+      "path": "01_observation",
+      "purpose": "Plain-English understanding of the agent before judging it.",
+      "typical_artifacts": [
+        "observation.md"
+      ]
+    },
+    {
+      "path": "02_static_audit",
+      "purpose": "Source-visible framework detection, controls, findings, and evidence.",
+      "typical_artifacts": [
+        "static_audit_summary.md",
+        "static_audit.json",
+        "findings.jsonl"
+      ]
+    },
+    {
+      "path": "03_gap_matrix",
+      "purpose": "Human-reviewable control gaps and prioritization.",
+      "typical_artifacts": [
+        "gap_matrix.md",
+        "gap_matrix.xlsx"
+      ]
+    },
+    {
+      "path": "04_change_plan",
+      "purpose": "Proposed remediation plan created before source changes.",
+      "typical_artifacts": [
+        "change_plan.md"
+      ]
+    },
+    {
+      "path": "05_dataset",
+      "purpose": "Supplied, proposed, normalized, and readiness-checked golden data.",
+      "typical_artifacts": [
+        "supplied/",
+        "proposed/proposed_golden_dataset.md",
+        "proposed/proposed_golden_dataset.jsonl",
+        "readiness/dataset_readiness.md",
+        "readiness/dataset_readiness.xlsx",
+        "normalized/normalized_dataset.jsonl"
+      ]
+    },
+    {
+      "path": "06_evals",
+      "purpose": "Generated DeepEval suites and dynamic eval results.",
+      "typical_artifacts": [
+        "deepeval/deepeval_suite.py",
+        "results/eval_summary.md",
+        "results/eval_results.jsonl",
+        "results/eval_summary.json"
+      ]
+    },
+    {
+      "path": "07_reports",
+      "purpose": "Final human-facing reports.",
+      "typical_artifacts": [
+        "assurance_report.md",
+        "assurance_report.xlsx",
+        "assurance_report.docx"
+      ]
+    },
+    {
+      "path": "08_remediation",
+      "purpose": "Approved code-change plans, patches, copied source, or branch notes.",
+      "typical_artifacts": [
+        "proposed_changes.md",
+        "patch.diff",
+        "patched_copy/"
+      ]
+    },
+    {
+      "path": "evidence",
+      "purpose": "Hashes, manifests, trace references, and durable evidence records.",
+      "typical_artifacts": [
+        "evidence_summary.md",
+        "evidence_manifest.json",
+        "hashes.jsonl"
+      ]
+    }
+  ],
+  "output_dir": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\outputs\\adk-aml-openai\\2026-07-05-1432",
+  "run_id": "2026-07-09-1059",
+  "schema_version": "1.0",
+  "target": "examples/google_adk_weak_agent"
+}

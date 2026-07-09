@@ -51,6 +51,5 @@ tmp/
 temp/
 
 # Generated audit outputs and external cloned repos
-outputs/
 external_repos/*
 !external_repos/.gitkeep

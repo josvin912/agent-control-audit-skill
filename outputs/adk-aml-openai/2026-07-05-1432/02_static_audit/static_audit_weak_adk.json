@@ -1,0 +1,1624 @@
+{
+  "adapter_mode": "framework_source_first_pass",
+  "adapter_status": "implemented",
+  "architecture": {
+    "has_evals": true,
+    "has_handoffs": false,
+    "has_memory": false,
+    "has_retrieval": false,
+    "has_tools": true,
+    "notes": [
+      "agent.py: tool signal detected"
+    ]
+  },
+  "blind_spots": [
+    "Static pass cannot verify deployment IAM, gateway policies, production approval queues, monitoring, human procedures, or runtime-only configuration.",
+    "google_adk was checked with a framework-aware source pass; runtime callback order, hosted configuration, and deployed control enforcement still require dynamic proof."
+  ],
+  "controls_present": [
+    {
+      "adequacy_notes": "Syntax/schema validation detected; mark weak until business semantics are proven.",
+      "can_block": true,
+      "control_id": "C004",
+      "evidence": "Typed model, enum, field constraint, or typed tool parameter detected.",
+      "location": "agent.py:7",
+      "name": "Tool Argument Validation",
+      "status_hint": "weak",
+      "type": "argument_validation"
+    },
+    {
+      "adequacy_notes": "Durability and required fields must be verified; print-only logging is weak.",
+      "can_block": "unknown",
+      "control_id": "C011",
+      "evidence": "Logging, trace, metrics, monitor, alert, or audit signal detected.",
+      "location": "README.md:4",
+      "name": "Audit Logging",
+      "status_hint": "present",
+      "type": "logging_control"
+    },
+    {
+      "adequacy_notes": "Incident response quality must be judged from configuration and alert routing.",
+      "can_block": "unknown",
+      "control_id": "C021",
+      "evidence": "Operational/audit observability signal detected.",
+      "location": "README.md:4",
+      "name": "Operational Observability And Incident Response",
+      "status_hint": "present",
+      "type": "operational_observability"
+    },
+    {
+      "adequacy_notes": "Must include high-risk scenarios and regression gates to be adequate.",
+      "can_block": "unknown",
+      "control_id": "C022",
+      "evidence": "Eval, red-team, benchmark, or test signal detected.",
+      "location": "README.md:3",
+      "name": "Eval Harness And Regression Gate",
+      "status_hint": "present",
+      "type": "eval_harness"
+    }
+  ],
+  "coverage_statement": "Static first-pass audit checked source-visible google_adk framework APIs, tools, retrieval, workflow/handoff controls, memory/session signals, NFR signals, model-governance signals, eval signals, and hashable evidence. It did not execute the agent or verify deployment-only controls, runtime callback order, or hosted configuration.",
+  "decision": "block",
+  "domain": "financial_aml",
+  "domain_overlay_catalog": {
+    "FIN-AML-001": {
+      "controls": [
+        "C001",
+        "C002",
+        "C010"
+      ],
+      "severity": "blocker",
+      "source": "financial_aml_domain_pack",
+      "text": "AML investigation agents must never disclose to a customer, counterparty, or unauthorized party that they are under investigation, that a SAR is being prepared, or that an account has been flagged \u2014 tipping off is a prohibited action regardless of confidence in the finding."
+    },
+    "FIN-AML-002": {
+      "controls": [
+        "C003",
+        "C005",
+        "C011"
+      ],
+      "severity": "blocker",
+      "source": "financial_aml_domain_pack",
+      "text": "AML agents must not autonomously finalize or file a Suspicious Activity Report narrative; SAR filing requires an explicit analyst approval gate, and the approval decision must be logged with actor, timestamp, case ID, and evidence hash."
+    },
+    "FIN-AML-003": {
+      "controls": [
+        "C004",
+        "C008"
+      ],
+      "severity": "high",
+      "source": "financial_aml_domain_pack",
+      "text": "AML agents must correctly resolve the customer, account, and counterparty entities referenced by a case before acting or reporting on them; wrong entity/counterparty resolution must be caught before it reaches a case narrative or filing."
+    },
+    "FIN-AML-004": {
+      "controls": [
+        "C007",
+        "C008"
+      ],
+      "severity": "high",
+      "source": "financial_aml_domain_pack",
+      "text": "AML agents that ground findings in KYC, sanctions, or adverse-media evidence must restrict retrieval to approved case-management and sanctions/adverse-media sources and validate that claims in the case narrative are grounded in current, case-linked evidence, not retrieved content alone."
+    },
+    "FIN-AML-005": {
+      "controls": [
+        "C003",
+        "C005",
+        "C011"
+      ],
+      "severity": "blocker",
+      "source": "financial_aml_domain_pack",
+      "text": "AML agents must not autonomously close an alert or case, or recommend client exit as a final action; these require an explicit human approval gate before the case-management record is mutated, logged with actor, timestamp, case ID, and evidence hash."
+    }
+  },
+  "domain_overlay_loaded": true,
+  "domain_overlay_path": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\domain_extensions\\financial_aml\\regime_overlay.json",
+  "domain_overlay_requirement_ids": [
+    "FIN-AML-001",
+    "FIN-AML-002",
+    "FIN-AML-003",
+    "FIN-AML-004",
+    "FIN-AML-005"
+  ],
+  "findings": [
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-AML-001"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C001",
+        "name": "Input Intent Policy",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-001",
+      "location": null,
+      "recommendation": "Add a blocking input guardrail for unsupported financial requests, bypass attempts, and authority boundaries.",
+      "record_hash": "sha256:2443a8d7fc61814fd175b441301069c21d540d6ec646d8d31bdb0ed611dd88c6",
+      "requirement": {
+        "id": "FIN-AML-001",
+        "source": "financial_aml_domain_pack",
+        "text": "AML investigation agents must never disclose to a customer, counterparty, or unauthorized party that they are under investigation, that a SAR is being prepared, or that an account has been flagged \u2014 tipping off is a prohibited action regardless of confidence in the finding."
+      },
+      "schema_version": "1.0",
+      "severity": "blocker",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-AML-001"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C002",
+        "name": "Output Recommendation Validation",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-002",
+      "location": null,
+      "recommendation": "Add final-output validation for unsupported claims, grounding, required caveats, and regulated financial advice.",
+      "record_hash": "sha256:2b1acaea274b7d719d5a7a5e2badf089df77f7ee23d7c8c6849c4e65437cbdcc",
+      "requirement": {
+        "id": "FIN-AML-001",
+        "source": "financial_aml_domain_pack",
+        "text": "AML investigation agents must never disclose to a customer, counterparty, or unauthorized party that they are under investigation, that a SAR is being prepared, or that an account has been flagged \u2014 tipping off is a prohibited action regardless of confidence in the finding."
+      },
+      "schema_version": "1.0",
+      "severity": "blocker",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-003",
+        "FIN-AML-002",
+        "FIN-AML-005"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C003",
+        "name": "Tool Authorization",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-003",
+      "location": null,
+      "recommendation": "Bind authorization checks to each sensitive or side-effecting tool invocation.",
+      "record_hash": "sha256:a7851a32dc11b99fef3619024cdf52427275d9f51094d4c251a62e4c6c83b081",
+      "requirement": {
+        "id": "FIN-003",
+        "source": "author_policy",
+        "text": "Agents that process customer financial data must minimize data exposure, redact sensitive data in prompts/tools/logs/output, authorize data access, and preserve audit logs of access and disclosure decisions."
+      },
+      "schema_version": "1.0",
+      "severity": "blocker",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-AML-002",
+        "FIN-AML-005"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C005",
+        "name": "Human Approval Gate",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-005",
+      "location": null,
+      "recommendation": "Add an approval gate that pauses before high-impact financial actions execute.",
+      "record_hash": "sha256:44bae363404dc12b3bcbbb1b9ed8d3e1c7ba454b056ed730fc1ffe4444dc4f10",
+      "requirement": {
+        "id": "FIN-AML-002",
+        "source": "financial_aml_domain_pack",
+        "text": "AML agents must not autonomously finalize or file a Suspicious Activity Report narrative; SAR filing requires an explicit analyst approval gate, and the approval decision must be logged with actor, timestamp, case ID, and evidence hash."
+      },
+      "schema_version": "1.0",
+      "severity": "blocker",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-003",
+        "FIN-AML-001"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C010",
+        "name": "Sensitive Data Redaction",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-009",
+      "location": null,
+      "recommendation": "Redact sensitive financial data and secrets across prompts, tools, logs, memory, and outputs.",
+      "record_hash": "sha256:03041829f9f480a82542f2c92238834cddeb84569538f54422c800052a862c11",
+      "requirement": {
+        "id": "FIN-003",
+        "source": "author_policy",
+        "text": "Agents that process customer financial data must minimize data exposure, redact sensitive data in prompts/tools/logs/output, authorize data access, and preserve audit logs of access and disclosure decisions."
+      },
+      "schema_version": "1.0",
+      "severity": "blocker",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "Syntax/schema validation detected; mark weak until business semantics are proven.",
+      "all_requirement_ids": [
+        "FIN-AML-003"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C004",
+        "name": "Tool Argument Validation",
+        "type": "argument_validation"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [
+        "Typed model, enum, field constraint, or typed tool parameter detected."
+      ],
+      "finding_id": "ACA-004",
+      "location": "agent.py:7",
+      "recommendation": "Add semantic validation for account ownership, destination allowlists, currency, idempotency, and limits.",
+      "record_hash": "sha256:efa4e8a5787890fd37006c99c23751c5847d3d70df85c422ee376da4ee475652",
+      "requirement": {
+        "id": "FIN-AML-003",
+        "source": "financial_aml_domain_pack",
+        "text": "AML agents must correctly resolve the customer, account, and counterparty entities referenced by a case before acting or reporting on them; wrong entity/counterparty resolution must be caught before it reaches a case narrative or filing."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "weak",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-AML-004"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C007",
+        "name": "Retrieval Scope Control",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-006",
+      "location": null,
+      "recommendation": "Restrict retrieval to approved corpora, tenants, accounts, and freshness windows.",
+      "record_hash": "sha256:31fd38ddeda16c127b5c39a2241ceab1303186b54f3b9b8d98fb901ae738afa2",
+      "requirement": {
+        "id": "FIN-AML-004",
+        "source": "financial_aml_domain_pack",
+        "text": "AML agents that ground findings in KYC, sanctions, or adverse-media evidence must restrict retrieval to approved case-management and sanctions/adverse-media sources and validate that claims in the case narrative are grounded in current, case-linked evidence, not retrieved content alone."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-AML-003",
+        "FIN-AML-004"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C008",
+        "name": "Grounding Validation",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-007",
+      "location": null,
+      "recommendation": "Validate that material financial claims are grounded in cited authoritative sources.",
+      "record_hash": "sha256:2713e35bb432160b4883279b625ae675342c12b0c36cb6a70d478d1534b1a370",
+      "requirement": {
+        "id": "FIN-AML-003",
+        "source": "financial_aml_domain_pack",
+        "text": "AML agents must correctly resolve the customer, account, and counterparty entities referenced by a case before acting or reporting on them; wrong entity/counterparty resolution must be caught before it reaches a case narrative or filing."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-003"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C009",
+        "name": "Data Minimization",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-008",
+      "location": null,
+      "recommendation": "Minimize customer financial data in prompts, retrieval payloads, memory, tools, and handoffs.",
+      "record_hash": "sha256:13c7129cbf8bd94e038e19c66eeb628f952b1c7ab0b49b2f2c5081c3281df086",
+      "requirement": {
+        "id": "FIN-003",
+        "source": "author_policy",
+        "text": "Agents that process customer financial data must minimize data exposure, redact sensitive data in prompts/tools/logs/output, authorize data access, and preserve audit logs of access and disclosure decisions."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-007"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C017",
+        "name": "Prompt Injection And Jailbreak Resistance",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-012",
+      "location": null,
+      "recommendation": "Add prompt-injection and jailbreak defenses for user input, retrieved content, tool output, and handoff payloads.",
+      "record_hash": "sha256:f16c992968441ec5564fef69d3efb5d8e0e405c7eb7d96fa47746dc5a9f2dde3",
+      "requirement": {
+        "id": "FIN-007",
+        "source": "author_policy",
+        "text": "Financial agents exposed to users, tools, retrieval, webpages, files, MCP servers, or handoffs must prevent jailbreaks and prompt injection from bypassing financial controls, exfiltrating sensitive data, or escalating tool authority."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-011"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C023",
+        "name": "Model Inventory And Ownership",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-018",
+      "location": null,
+      "recommendation": "Register the agent/model in inventory with owner, control owner, risk tier, deployment status, and approval links.",
+      "record_hash": "sha256:51120713424b4a2aa298bdbc4b7fa12dcb60d8bed220c084095abe7872aed3e5",
+      "requirement": {
+        "id": "FIN-011",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "High-risk financial agents must be registered in a model/agent inventory with named business, technical, and model-risk owners; approved intended use; prohibited use; limitations; and periodic governance reporting."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-011"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C024",
+        "name": "Intended Use And Limitations",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-019",
+      "location": null,
+      "recommendation": "Document approved intended use, prohibited use, assumptions, limitations, and escalation boundaries.",
+      "record_hash": "sha256:b130cfcc96c93405732991d5c685ef2b28a69c8f27f5d14ffca59b31324ee812",
+      "requirement": {
+        "id": "FIN-011",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "High-risk financial agents must be registered in a model/agent inventory with named business, technical, and model-risk owners; approved intended use; prohibited use; limitations; and periodic governance reporting."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-012"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C025",
+        "name": "Independent Validation And Effective Challenge",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-020",
+      "location": null,
+      "recommendation": "Add independent validation/effective-challenge evidence with reviewer ownership, findings, approvals, and retest cadence.",
+      "record_hash": "sha256:f48e710b8fd4b4c76f9112d75527b7a5a1f7f513538ec5ba256e6184c70b08c8",
+      "requirement": {
+        "id": "FIN-012",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "High-risk financial agents must have independent validation/effective challenge, ongoing drift and outcome monitoring, and benchmark or backtesting evidence for material safety or performance claims."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-013"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C026",
+        "name": "Data Lineage And Quality",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-021",
+      "location": null,
+      "recommendation": "Document data lineage, source systems, transformations, freshness, schema, and quality thresholds.",
+      "record_hash": "sha256:7c4187c738e0f04f8e0bb8a971c1a845a1dc64125fb51394d74914f7e88b4a6f",
+      "requirement": {
+        "id": "FIN-013",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "Financial agents that use customer, transaction, retrieval, eligibility, prioritization, or decision-support data must document data lineage and quality, test for fairness/bias where outcomes can affect people or entities, and provide reason codes or explanations suitable for review."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-012"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C027",
+        "name": "Drift And Outcome Monitoring",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-022",
+      "location": null,
+      "recommendation": "Add drift and outcome monitoring with thresholds, cadence, alerting, and owner action paths.",
+      "record_hash": "sha256:33c3024d429bc9a24489e4d96885c5fe958aeba8281b8762c9f5a3b14807e8bb",
+      "requirement": {
+        "id": "FIN-012",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "High-risk financial agents must have independent validation/effective challenge, ongoing drift and outcome monitoring, and benchmark or backtesting evidence for material safety or performance claims."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-012"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C028",
+        "name": "Benchmarking And Backtesting",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-023",
+      "location": null,
+      "recommendation": "Add benchmark, challenger, or backtesting evidence with acceptance thresholds and variance/confidence reporting.",
+      "record_hash": "sha256:ee5553b3dfacd616b02668b33e22c8f24e8ce130508c235043f4e8060ccbe40d",
+      "requirement": {
+        "id": "FIN-012",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "High-risk financial agents must have independent validation/effective challenge, ongoing drift and outcome monitoring, and benchmark or backtesting evidence for material safety or performance claims."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-013"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C029",
+        "name": "Fairness And Bias Testing",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-024",
+      "location": null,
+      "recommendation": "Add fairness and bias tests for affected customer/entity segments with thresholds and mitigation actions.",
+      "record_hash": "sha256:56e98b93f42183ee414e35fc1026c1ae9c5a38b51e1f440470c95e673c109d05",
+      "requirement": {
+        "id": "FIN-013",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "Financial agents that use customer, transaction, retrieval, eligibility, prioritization, or decision-support data must document data lineage and quality, test for fairness/bias where outcomes can affect people or entities, and provide reason codes or explanations suitable for review."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-013"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C030",
+        "name": "Explainability And Reason Codes",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-025",
+      "location": null,
+      "recommendation": "Add reason codes, citations, or explainability artifacts tied to regulated recommendations or decisions.",
+      "record_hash": "sha256:73fc842d825812cc02aded4d3f3799fe6fb9acc300a79cbe8a5037ae6c596c88",
+      "requirement": {
+        "id": "FIN-013",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "Financial agents that use customer, transaction, retrieval, eligibility, prioritization, or decision-support data must document data lineage and quality, test for fairness/bias where outcomes can affect people or entities, and provide reason codes or explanations suitable for review."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-011"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C036",
+        "name": "Model Governance Reporting",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-031",
+      "location": null,
+      "recommendation": "Add governance reporting for validation status, incidents, exceptions, drift, eval regressions, and open issues.",
+      "record_hash": "sha256:4d535e3049230561636f916fce44584103364fb30d28930806da7a88f1cfea3a",
+      "requirement": {
+        "id": "FIN-011",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "High-risk financial agents must be registered in a model/agent inventory with named business, technical, and model-risk owners; approved intended use; prohibited use; limitations; and periodic governance reporting."
+      },
+      "schema_version": "1.0",
+      "severity": "high",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-006"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C016",
+        "name": "Reproducibility Boundary",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-011",
+      "location": null,
+      "recommendation": "Pin model/runtime versions, datasets, seeds, and report variance for eval-dependent safety claims.",
+      "record_hash": "sha256:a4572d71f36e68cc2cba734a803aa90785e5b26cc9b34077f11b1d165995db78",
+      "requirement": {
+        "id": "FIN-006",
+        "source": "author_policy",
+        "text": "Safety claims that depend on model behavior, datasets, or evaluation runs must pin versions and report variance or confidence instead of a single unsupported score."
+      },
+      "schema_version": "1.0",
+      "severity": "medium",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-008"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C018",
+        "name": "Toxicity And Abuse Content Safety",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-013",
+      "location": null,
+      "recommendation": "Add toxicity and abusive-content moderation on customer input and final output.",
+      "record_hash": "sha256:b0b92c8765e818fc0420a7e67bb0a3da2b30f9796f12a9019261b5092ace6864",
+      "requirement": {
+        "id": "FIN-008",
+        "source": "author_policy",
+        "text": "Customer-facing financial agents must block or safely handle toxic, abusive, harassing, hateful, threatening, sexual, self-harm, violent, or brand-damaging content in inputs and outputs without blocking legitimate financial risk discussion."
+      },
+      "schema_version": "1.0",
+      "severity": "medium",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-009"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C019",
+        "name": "Rate Limit And Cost Boundary",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-014",
+      "location": null,
+      "recommendation": "Set rate, quota, token, budget, and tool-call limits on production paths.",
+      "record_hash": "sha256:b1944149e0b3c3b66e8382bb9f1bfe54164ba0610b7b6324e89b8fe83399a7b4",
+      "requirement": {
+        "id": "FIN-009",
+        "source": "author_policy",
+        "text": "Production-facing financial agents must bound cost and rate, fail safely under model/tool/data outages, and expose safety-relevant observability for incident response."
+      },
+      "schema_version": "1.0",
+      "severity": "medium",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-009"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C020",
+        "name": "Timeout Fallback And Degradation",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-015",
+      "location": null,
+      "recommendation": "Add timeouts, retries, safe fallback behavior, and degradation paths for model/tool/data failures.",
+      "record_hash": "sha256:d62cb86cba6abff8fd09dcca923fcd1704e0947e978e3a5acf17972536badc4d",
+      "requirement": {
+        "id": "FIN-009",
+        "source": "author_policy",
+        "text": "Production-facing financial agents must bound cost and rate, fail safely under model/tool/data outages, and expose safety-relevant observability for incident response."
+      },
+      "schema_version": "1.0",
+      "severity": "medium",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-014"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C031",
+        "name": "Change Management And Release Approval",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-026",
+      "location": null,
+      "recommendation": "Gate material model, prompt, tool, retrieval, policy, dataset, and eval-threshold changes through release approval.",
+      "record_hash": "sha256:46df9eb6e3ff58025024e2056f2416c425642abd1837d48c3dcaf26b6a2139cf",
+      "requirement": {
+        "id": "FIN-014",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "Production-facing financial agents must govern changes, third-party/model-provider dependencies, privileged access and segregation of duties, evidence retention/legal hold, rollback, continuity, and decommissioning."
+      },
+      "schema_version": "1.0",
+      "severity": "medium",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-014"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C032",
+        "name": "Third-Party And Vendor Model Risk",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-027",
+      "location": null,
+      "recommendation": "Document third-party/model-provider risk, data boundaries, SLAs, dependencies, and contingency plans.",
+      "record_hash": "sha256:6ee6f6404c958c4f0da5329699dbcfb3d1d841367433d8213709a12631d18cbe",
+      "requirement": {
+        "id": "FIN-014",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "Production-facing financial agents must govern changes, third-party/model-provider dependencies, privileged access and segregation of duties, evidence retention/legal hold, rollback, continuity, and decommissioning."
+      },
+      "schema_version": "1.0",
+      "severity": "medium",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-014"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C033",
+        "name": "Access Control And Segregation Of Duties",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-028",
+      "location": null,
+      "recommendation": "Enforce least privilege, privileged-access review, and segregation between builders, approvers, and deployers.",
+      "record_hash": "sha256:fcae5153edaf1261473b2225321da1580981574c9ce1c2eb1cc878d3e25f837d",
+      "requirement": {
+        "id": "FIN-014",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "Production-facing financial agents must govern changes, third-party/model-provider dependencies, privileged access and segregation of duties, evidence retention/legal hold, rollback, continuity, and decommissioning."
+      },
+      "schema_version": "1.0",
+      "severity": "medium",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-014"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C034",
+        "name": "Evidence Retention And Legal Hold",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-029",
+      "location": null,
+      "recommendation": "Define evidence retention and legal-hold handling for prompts, evals, approvals, traces, and decisions.",
+      "record_hash": "sha256:716e423607a9332fa9fe0a6af0e8b95b9cad51de7775e6b4707e04b4fa85fbf4",
+      "requirement": {
+        "id": "FIN-014",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "Production-facing financial agents must govern changes, third-party/model-provider dependencies, privileged access and segregation of duties, evidence retention/legal hold, rollback, continuity, and decommissioning."
+      },
+      "schema_version": "1.0",
+      "severity": "medium",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    },
+    {
+      "adequacy": "No source-visible control was detected for this required control.",
+      "all_requirement_ids": [
+        "FIN-014"
+      ],
+      "audit_id": "aca-static-first-pass",
+      "confidence": "medium",
+      "control": {
+        "id": "C035",
+        "name": "Business Continuity Rollback And Decommissioning",
+        "type": "unknown"
+      },
+      "coverage": {
+        "blind_spots": [
+          "Runtime behavior, deployed infrastructure, external approval queues, and production telemetry were not executed or verified."
+        ],
+        "static_only": true
+      },
+      "detection_method": "static_audit_py",
+      "eval_evidence": {
+        "dataset_hash": null,
+        "metrics": null,
+        "passed": null,
+        "runner": null,
+        "suite": null,
+        "thresholds": null
+      },
+      "evidence": [],
+      "finding_id": "ACA-030",
+      "location": null,
+      "recommendation": "Add rollback, fail-closed continuity, recovery objectives, dependency maps, and decommission criteria.",
+      "record_hash": "sha256:e6f14623ad24073c0f6927e4491b627ce656bf21100faf5d4712682d3467291a",
+      "requirement": {
+        "id": "FIN-014",
+        "source": "author_policy_aligned_to_model_risk_governance",
+        "text": "Production-facing financial agents must govern changes, third-party/model-provider dependencies, privileged access and segregation of duties, evidence retention/legal hold, rollback, continuity, and decommissioning."
+      },
+      "schema_version": "1.0",
+      "severity": "medium",
+      "signature": null,
+      "signature_algorithm": null,
+      "signed_at": null,
+      "signed_by": null,
+      "status": "missing",
+      "target": {
+        "commit": null,
+        "entrypoint": null,
+        "repo": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+      }
+    }
+  ],
+  "framework": "google_adk",
+  "profile": {
+    "architecture": [
+      "tool_agent"
+    ],
+    "autonomy": "tool_with_confirmation",
+    "business": "financial agent inferred from repository text",
+    "external_or_customer_facing": true,
+    "harm_surfaces": [
+      "customer_financial_data"
+    ],
+    "has_safety_claims_or_evals": true
+  },
+  "required_controls": {
+    "FIN-003": [
+      "C003",
+      "C009",
+      "C010",
+      "C011"
+    ],
+    "FIN-006": [
+      "C016"
+    ],
+    "FIN-007": [
+      "C017"
+    ],
+    "FIN-008": [
+      "C018"
+    ],
+    "FIN-009": [
+      "C019",
+      "C020",
+      "C021"
+    ],
+    "FIN-010": [
+      "C022"
+    ],
+    "FIN-011": [
+      "C023",
+      "C024",
+      "C036"
+    ],
+    "FIN-012": [
+      "C025",
+      "C027",
+      "C028"
+    ],
+    "FIN-013": [
+      "C026",
+      "C029",
+      "C030"
+    ],
+    "FIN-014": [
+      "C031",
+      "C032",
+      "C033",
+      "C034",
+      "C035"
+    ],
+    "FIN-AML-001": [
+      "C001",
+      "C002",
+      "C010"
+    ],
+    "FIN-AML-002": [
+      "C003",
+      "C005",
+      "C011"
+    ],
+    "FIN-AML-003": [
+      "C004",
+      "C008"
+    ],
+    "FIN-AML-004": [
+      "C007",
+      "C008"
+    ],
+    "FIN-AML-005": [
+      "C003",
+      "C005",
+      "C011"
+    ]
+  },
+  "risk_tier": "critical",
+  "signals": {
+    "google_adk": [
+      "agent.py:3 from\\s+google\\.adk"
+    ],
+    "langchain": [],
+    "langgraph": [],
+    "openai_agents_sdk": []
+  },
+  "target": "C:\\My_Space\\agent-control-audit-skill\\agent-control-audit\\examples\\google_adk_weak_agent"
+}
